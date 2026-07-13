@@ -1,0 +1,17 @@
+# IDE
+.idea/
+*.iml
+
+# Build
+.gradle/
+build/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Kotlin
+*.kotlin_module
+
+# Logs
+*.log
