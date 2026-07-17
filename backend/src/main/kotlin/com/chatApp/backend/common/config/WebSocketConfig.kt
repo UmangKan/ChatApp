@@ -11,7 +11,9 @@ import org.springframework.web.socket.config.annotation.WebSocketMessageBrokerCo
 
 @Configuration
 @EnableWebSocketMessageBroker
-class WebSocketConfig : WebSocketMessageBrokerConfigurer {
+class WebSocketConfig (
+    private val webSocketAuthInterceptor: WebSocketAuthInterceptor
+) : WebSocketMessageBrokerConfigurer {
     override fun configureMessageBroker(config: MessageBrokerRegistry) {
         config.enableSimpleBroker("/queue", "/topic")
 
@@ -28,6 +30,6 @@ class WebSocketConfig : WebSocketMessageBrokerConfigurer {
 
     override fun configureClientInboundChannel(registration: ChannelRegistration) {
 
-        registration.interceptors(WebSocketAuthInterceptor)
+        registration.interceptors(webSocketAuthInterceptor)
     }
 }
