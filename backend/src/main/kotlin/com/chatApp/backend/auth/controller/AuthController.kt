@@ -4,11 +4,13 @@ import com.chatApp.backend.auth.dto.AuthResponse
 import com.chatApp.backend.auth.dto.LoginRequest
 import com.chatApp.backend.auth.dto.RegisterRequest
 import com.chatApp.backend.auth.service.AuthService
+import jakarta.servlet.http.HttpServletRequest
 import jakarta.validation.Valid
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestBody
+import org.springframework.web.bind.annotation.RequestHeader
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RestController
 
@@ -34,5 +36,15 @@ class AuthController (
         } catch (e: IllegalArgumentException) {
             ResponseEntity.badRequest().build()
         }
+    }
+
+    @PostMapping("/logout")
+    fun logout(): ResponseEntity<Map<String, Any>> {
+
+        return ResponseEntity.ok(mapOf(
+            "success" to true,
+            "message" to "Logged out successfully",
+            "note" to "Please delete your token on client side"
+        ))
     }
 }

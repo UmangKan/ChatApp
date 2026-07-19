@@ -7,8 +7,10 @@ import com.chatApp.backend.auth.entity.UserEntity
 import com.chatApp.backend.auth.mapper.toEntity
 import com.chatApp.backend.auth.repository.UserRepository
 import com.chatApp.backend.common.security.JwtTokenProvider
+import org.springframework.security.core.context.SecurityContextHolder
 import org.springframework.security.crypto.password.PasswordEncoder
 import org.springframework.stereotype.Service
+import java.net.http.HttpRequest
 
 @Service
 class AuthService(
@@ -59,4 +61,5 @@ class AuthService(
             expiresAt = System.currentTimeMillis() + 86400000
         )
     }
+
 }

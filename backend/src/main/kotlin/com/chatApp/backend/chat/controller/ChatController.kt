@@ -20,14 +20,6 @@ import java.security.Principal
 class ChatController(
     private val chatService: ChatService
 ) {
-    @PostMapping("/messages")
-    fun sendMessage(
-        @Valid @RequestBody request: SendMessageRequest,
-        principal: Principal
-    ): ResponseEntity<MessageResponse> {
-        val response = chatService.sendMessage(principal.name, request)
-        return ResponseEntity.status(HttpStatus.CREATED).body(response)
-    }
 
     @GetMapping("/conversations/{otherUserId}")
     fun getConversation(
