@@ -19,6 +19,7 @@ import org.jetbrains.compose.resources.painterResource
 import frontend.shared.generated.resources.Res
 import frontend.shared.generated.resources.compose_multiplatform
 
+
 @Composable
 @Preview
 fun App() {
