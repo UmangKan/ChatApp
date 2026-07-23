@@ -68,22 +68,21 @@ kotlin {
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.androidx.lifecycle.runtimeCompose)
 
-            // HTTP Client (Ktor) - Version 3.0.0
+            // HTTP Client (Ktor)
             implementation("io.ktor:ktor-client-core:3.0.0")
             implementation("io.ktor:ktor-client-content-negotiation:3.0.0")
             implementation("io.ktor:ktor-serialization-kotlinx-json:3.0.0")
             implementation("io.ktor:ktor-client-websockets:3.0.0")
 
-            // ✅ Add Kotlinx Serialization JSON (needed for @Serializable)
+            // Kotlinx Serialization JSON
             implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3")
 
             // Coroutines
             implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3")
+
+
         }
 
-        commonTest.dependencies {
-            implementation(libs.kotlin.test)
-        }
 
         jsMain.dependencies {
             implementation(libs.wrappers.browser)
@@ -94,12 +93,14 @@ kotlin {
             implementation("io.ktor:ktor-client-darwin:3.0.0")
         }
 
-        // ✅ Add Wasm-specific dependencies (if needed)
         wasmJsMain.dependencies {
+            wasmJsMain.dependencies {
             implementation("io.ktor:ktor-client-core:3.0.0")
             implementation("io.ktor:ktor-client-content-negotiation:3.0.0")
             implementation("io.ktor:ktor-serialization-kotlinx-json:3.0.0")
             implementation("io.ktor:ktor-client-websockets:3.0.0")
+            implementation("io.ktor:ktor-client-js:3.0.0")
+        }
         }
     }
 }

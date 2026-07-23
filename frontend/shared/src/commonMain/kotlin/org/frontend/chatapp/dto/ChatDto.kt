@@ -13,7 +13,7 @@ data class MessageResponseDto(
 )
 
 @Serializable
-data class SendMessageResponseDto(
+data class SendMessageRequestDto(
     val content: String,
     val recipientId: String
 )
