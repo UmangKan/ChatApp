@@ -25,7 +25,7 @@ class WebSocketConfig (
         // WebSocket endpoint that clients connect to
         registry.addEndpoint("/ws")
             .setAllowedOriginPatterns("*")
-            .withSockJS()
+            //.withSockJS()
     }
 
     override fun configureClientInboundChannel(registration: ChannelRegistration) {
