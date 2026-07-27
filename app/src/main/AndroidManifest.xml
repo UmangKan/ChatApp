@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <application
+        android:networkSecurityConfig="@xml/network_security_config"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -23,6 +24,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".components.MessageBubble"
+            android:exported="false"
+            android:label="@string/title_activity_message_bubble"
+            android:theme="@style/Theme.Frontend"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
