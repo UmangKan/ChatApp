@@ -24,12 +24,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity
-            android:name=".components.MessageBubble"
-            android:exported="false"
-            android:label="@string/title_activity_message_bubble"
-            android:theme="@style/Theme.Frontend"
-            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
