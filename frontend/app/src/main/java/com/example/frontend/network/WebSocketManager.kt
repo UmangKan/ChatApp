@@ -2,6 +2,7 @@ package com.chatapp.network
 
 import android.annotation.SuppressLint
 import android.util.Log
+import com.example.frontend.BuildConfig
 import com.example.frontend.model.MessageResponse
 import com.example.frontend.model.SendMessageRequest
 import com.google.gson.Gson
@@ -15,7 +16,7 @@ import ua.naiksoftware.stomp.dto.StompMessage
 class WebSocketManager(
     private val token: String,
     private val userId: String,
-    private val serverUrl: String = "ws://10.0.2.2:8083/ws"
+    private val serverUrl: String = BuildConfig.WS_URL
 ) {
     private var stompClient: StompClient? = null
     private var topicSubscription: Disposable? = null

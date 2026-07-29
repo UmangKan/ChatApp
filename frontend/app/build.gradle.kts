@@ -1,7 +1,19 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
 }
+
+val localProperties = Properties().apply {
+    val localPropsFile = rootProject.file("local.properties")
+    if (localPropsFile.exists()) {
+        load(localPropsFile.inputStream())
+    }
+}
+
+val baseUrl = localProperties.getProperty("BASE_URL", "http://10.0.2.2:8083/api/")
+val wsUrl = localProperties.getProperty("WS_URL", "ws://10.0.2.2:8083/ws")
 
 android {
     namespace = "com.example.frontend"
@@ -18,18 +30,27 @@ android {
     }
 
     buildTypes {
+        debug {
+            buildConfigField("String", "BASE_URL", "\"$baseUrl\"")
+            buildConfigField("String", "WS_URL", "\"$wsUrl\"")
+        }
         release {
+            buildConfigField("String", "BASE_URL", "\"https://your-production-api.com/api/\"")
+            buildConfigField("String", "WS_URL", "\"wss://your-production-api.com/ws\"")
             optimization {
                 enable = false
             }
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+
     buildFeatures {
         compose = true
+        buildConfig = true   // ← Added this
     }
 }
 

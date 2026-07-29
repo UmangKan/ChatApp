@@ -6,9 +6,10 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import java.net.Proxy
 import java.util.concurrent.TimeUnit
+import com.example.frontend.BuildConfig
 
 object ApiConfig {
-    private const val baseURL = "http://10.0.2.2:8083/api/"
+    private const val baseURL = BuildConfig.BASE_URL
 
     fun getRetrofit(): Retrofit {
         val logging = HttpLoggingInterceptor().apply {
