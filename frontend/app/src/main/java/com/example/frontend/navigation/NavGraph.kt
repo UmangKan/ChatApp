@@ -2,14 +2,19 @@
 
     import androidx.compose.runtime.Composable
     import androidx.lifecycle.viewmodel.compose.viewModel
+    import androidx.navigation.NavType
     import androidx.navigation.compose.NavHost
     import androidx.navigation.compose.composable
     import androidx.navigation.compose.rememberNavController
+    import androidx.navigation.navArgument
     import com.example.frontend.screens.ChatScreen
     import com.example.frontend.screens.LoginScreen
     import com.example.frontend.screens.RegisterScreen
+    import com.example.frontend.screens.UserListScreen
     import com.example.frontend.viewModel.AuthViewModel
     import com.example.frontend.viewModel.ChatViewModel
+
+
 
 
     @Composable
@@ -17,45 +22,54 @@
         val navController = rememberNavController()
         val authViewModel: AuthViewModel = viewModel()
         val chatViewModel: ChatViewModel = viewModel()
+        val startDestination = if (authViewModel.getSavedToken() != null) Routes.USERS else Routes.LOGIN
 
-        NavHost(
-            navController = navController,
-            startDestination = "login"
-        ) {
-            composable("login") {
+        NavHost(navController = navController, startDestination = startDestination) {
+            composable(Routes.LOGIN) {
                 LoginScreen(
                     viewModel = authViewModel,
                     onLoginSuccess = {
-                        navController.navigate("chat") {
-                            popUpTo("login") { inclusive = true }
+                        navController.navigate(Routes.USERS) {
+                            popUpTo(Routes.LOGIN) { inclusive = true }
                         }
                     },
-                    onNavigateToRegister = {  // <-- ADD THIS
-                        navController.navigate("register")
+                    onNavigateToRegister = { navController.navigate(Routes.REGISTER) }
+                )
+            }
+
+            composable(Routes.REGISTER) {
+                RegisterScreen(
+                    viewModel = authViewModel,
+                    onRegisterSuccess = {
+                        navController.navigate(Routes.USERS) {
+                            popUpTo(Routes.REGISTER) { inclusive = true }
+                        }
+                    },
+                    onNavigateToLogin = {
+                        navController.navigate(Routes.LOGIN) {
+                            popUpTo(Routes.REGISTER) { inclusive = true }
+                        }
                     }
                 )
             }
 
-            composable("chat") {
+            composable(Routes.USERS) {
+                UserListScreen(
+                    onUserClick = { user ->
+                        navController.navigate(Routes.chat(user.id))
+                    }
+                )
+            }
+
+            composable(
+                route = Routes.CHAT,
+                arguments = listOf(navArgument("userId") { type = NavType.StringType })
+            ) { backStackEntry ->
+                val otherUserId = backStackEntry.arguments?.getString("userId") ?: ""
                 ChatScreen(
                     viewModel = chatViewModel,
                     currentUserId = authViewModel.getSavedUserId() ?: "",
-                    otherUserId = "other_user_id" // Replace with actual user selection
-                )
-            }
-            composable("register") {
-                RegisterScreen(
-                    viewModel = authViewModel,
-                    onRegisterSuccess = {
-                        navController.navigate("chat") {
-                            popUpTo("register") { inclusive = true }
-                        }
-                    },
-                    onNavigateToLogin = {
-                        navController.navigate("login") {
-                            popUpTo("register") { inclusive = true }
-                        }
-                    }
+                    otherUserId = otherUserId
                 )
             }
         }

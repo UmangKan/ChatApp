@@ -16,3 +16,12 @@ data class AuthResponse(
     val username: String,
     val userId: String
 )
+
+data class UserDto(
+    val id: String,
+    val username: String,
+    val displayName: String,
+    val email: String?,
+    val isOnline: Boolean,
+    val lastSeen: Long?
+)

@@ -4,6 +4,7 @@ import com.example.frontend.model.AuthResponse
 import com.example.frontend.model.LoginRequest
 import com.example.frontend.model.MessageResponse
 import com.example.frontend.model.RegisterRequest
+import com.example.frontend.model.UserDto
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
@@ -29,5 +30,10 @@ interface ApiService {
         @Query("size") size: Int = 20,
         @Header("Authorization") token: String
     ): Response<List<MessageResponse>>
+
+    @GET("users")
+    suspend fun getUsers(
+        @Header("Authorization") token: String
+    ) : Response<List<UserDto>>
 
 }
