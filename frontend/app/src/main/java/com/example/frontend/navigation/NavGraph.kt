@@ -1,6 +1,8 @@
     package com.example.frontend.navigation
 
+    import android.app.Application
     import androidx.compose.runtime.Composable
+    import androidx.compose.ui.platform.LocalContext
     import androidx.lifecycle.viewmodel.compose.viewModel
     import androidx.navigation.NavType
     import androidx.navigation.compose.NavHost
@@ -13,6 +15,8 @@
     import com.example.frontend.screens.UserListScreen
     import com.example.frontend.viewModel.AuthViewModel
     import com.example.frontend.viewModel.ChatViewModel
+    import com.example.frontend.viewModel.UserListViewModel
+    import com.example.frontend.viewModel.UserListViewModelFactory
 
 
 
@@ -54,7 +58,12 @@
             }
 
             composable(Routes.USERS) {
+                val appContext = LocalContext.current.applicationContext as Application
+                val userListViewModel: UserListViewModel = viewModel(
+                    factory = UserListViewModelFactory(appContext, authViewModel)
+                )
                 UserListScreen(
+                    viewModel = userListViewModel,
                     onUserClick = { user ->
                         navController.navigate(Routes.chat(user.id))
                     }

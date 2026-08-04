@@ -19,10 +19,11 @@ import com.example.frontend.viewModel.UserListViewModel
 @Composable
 fun UserListScreen(
     onUserClick: (UserDto) -> Unit,
-    viewModel: UserListViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
+    viewModel: UserListViewModel
 ) {
     val users by viewModel.users.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
+    val error by viewModel.error.collectAsState()
 
     LaunchedEffect(Unit) {
         viewModel.loadUsers()
@@ -41,6 +42,22 @@ fun UserListScreen(
                 CircularProgressIndicator()
             }
         } else {
+            if (error != null) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp)
+                ) {
+                    Text(
+                        text = error!!,
+                        color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                    TextButton(onClick = { viewModel.loadUsers() }) {
+                        Text("Retry")
+                    }
+                }
+            }
             LazyColumn(
                 modifier = Modifier
                     .fillMaxSize()

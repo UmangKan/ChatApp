@@ -3,14 +3,14 @@ package com.chatApp.backend.auth.service
 import com.chatApp.backend.auth.dto.UserDto
 import com.chatApp.backend.auth.mapper.toDto
 import com.chatApp.backend.auth.repository.UserRepository
-import org.springframework.stereotype.Repository
+import org.springframework.stereotype.Service
 
-@Repository
+@Service
 class UserService (
     private val userRepository: UserRepository
 ){
-    fun getAllUsersExceptCurrentUser(currentUsername: String): List<UserDto> {
-        return userRepository.findAllExcept(currentUsername)
+    fun getAllUsersExceptCurrentUser(currentUserId: String): List<UserDto> {
+        return userRepository.findAllExceptId(currentUserId)
             .map { it.toDto()}
     }
 

@@ -12,7 +12,7 @@ interface UserRepository : JpaRepository<UserEntity, String> {
     fun existsByUsername(username: String): Boolean
     fun existsByEmail(email: String): Boolean
 
-    @Query("SELECT u FROM UserEntity u WHERE u.username <> :currentUsername")
-    fun findAllExcept(currentUsername: String): List<UserEntity>
+    @Query("SELECT u FROM UserEntity u WHERE u.id <> :currentUserId")
+    fun findAllExceptId(currentUserId: String): List<UserEntity>
 }
 
