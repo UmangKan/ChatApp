@@ -4,8 +4,13 @@ import android.app.Notification
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Snackbar
@@ -28,7 +33,8 @@ import com.example.frontend.viewModel.ChatViewModel
 fun ChatScreen(
     viewModel: ChatViewModel,
     currentUserId: String,
-    otherUserId: String
+    otherUserId: String,
+    onBack: () -> Unit
 ) {
     val messages by viewModel.messages.collectAsState()
     val chatState by viewModel.chatState.collectAsState()
@@ -41,7 +47,15 @@ fun ChatScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Chat") }
+                title = { Text("Chat") },
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "Back"
+                        )
+                    }
+                }
             )
         }
     ) { paddingValues ->
@@ -49,6 +63,7 @@ fun ChatScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
+                .imePadding()
         ) {
             // Loading indicator
             if (chatState is ChatState.Loading) {

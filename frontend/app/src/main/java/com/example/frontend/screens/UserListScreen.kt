@@ -19,6 +19,7 @@ import com.example.frontend.viewModel.UserListViewModel
 @Composable
 fun UserListScreen(
     onUserClick: (UserDto) -> Unit,
+    onLogout: () -> Unit,
     viewModel: UserListViewModel
 ) {
     val users by viewModel.users.collectAsState()
@@ -31,7 +32,14 @@ fun UserListScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(title = { Text("Users") })
+            TopAppBar(
+                title = { Text("Users") },
+                actions = {
+                    TextButton(onClick = onLogout) {
+                        Text("Logout")
+                    }
+                }
+            )
         }
     ) { padding ->
         if (isLoading) {

@@ -33,6 +33,11 @@
                 LoginScreen(
                     viewModel = authViewModel,
                     onLoginSuccess = {
+                        authViewModel.getSavedToken()?.let { token ->
+                            authViewModel.getSavedUserId()?.let { userId ->
+                                chatViewModel.refreshSession(token, userId)
+                            }
+                        }
                         navController.navigate(Routes.USERS) {
                             popUpTo(Routes.LOGIN) { inclusive = true }
                         }
@@ -45,6 +50,11 @@
                 RegisterScreen(
                     viewModel = authViewModel,
                     onRegisterSuccess = {
+                        authViewModel.getSavedToken()?.let { token ->
+                            authViewModel.getSavedUserId()?.let { userId ->
+                                chatViewModel.refreshSession(token, userId)
+                            }
+                        }
                         navController.navigate(Routes.USERS) {
                             popUpTo(Routes.REGISTER) { inclusive = true }
                         }
@@ -66,6 +76,13 @@
                     viewModel = userListViewModel,
                     onUserClick = { user ->
                         navController.navigate(Routes.chat(user.id))
+                    },
+                    onLogout = {
+                        chatViewModel.onLogout()
+                        authViewModel.logout()
+                        navController.navigate(Routes.LOGIN) {
+                            popUpTo(Routes.USERS) { inclusive = true }
+                        }
                     }
                 )
             }
@@ -78,7 +95,8 @@
                 ChatScreen(
                     viewModel = chatViewModel,
                     currentUserId = authViewModel.getSavedUserId() ?: "",
-                    otherUserId = otherUserId
+                    otherUserId = otherUserId,
+                    onBack = { navController.popBackStack() }
                 )
             }
         }

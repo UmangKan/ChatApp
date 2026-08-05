@@ -68,6 +68,16 @@ class AuthViewModel (application: Application): AndroidViewModel(application){
     }
 
 
+    fun logout() {
+        sharedPreferences.edit().apply {
+            remove("token")
+            remove("username")
+            remove("userId")
+            apply()
+        }
+        _authState.value = AuthState.Idle
+    }
+
     fun getSavedToken(): String? = sharedPreferences.getString("token", null)
     fun getSavedUserId(): String? = sharedPreferences.getString("userId", null)
     fun getSavedUsername(): String? = sharedPreferences.getString("username", null)

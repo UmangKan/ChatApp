@@ -33,7 +33,7 @@ fun MessageBubble(
 ) {
     val alignment = if (isCurrentUser) Alignment.End else Alignment.Start
     val bubbleColor = if (isCurrentUser) SentMessageBubble else ReceivedMessageBubble
-    val textColor = if (isCurrentUser) White else BlackText
+    val textColor = White
 
     Column(
         modifier = modifier
